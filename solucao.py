@@ -3,6 +3,7 @@ import os
 
 from chain import ReviewChain
 
+# Essa função é apenas um protótipo e não deve ser usada
 def get_llm_config(model: str):
     config = {
         "model": model,
@@ -26,14 +27,7 @@ def get_llm_config(model: str):
 def main(user_query: str):
     
     llm_config = {"config_list": [
-        {"model": "gpt-4o-mini", "api_key": os.environ.get('OPENAI_API_KEY'), "temperature": 0},
-        {"model": "dalle", "api_key": os.environ.get('OPENAI_API_KEY'), "temperature": 0},
-        {
-            "model": "gemini-2.5-flash",
-            "api_key": os.environ.get('GEMINI_API_KEY'),
-            "api_type": "google",
-            "temperature": 0
-        }
+        {"model": os.environ.get('MODEL', 'gpt-4o-mini'), "api_key": os.environ.get('OPENAI_API_KEY'), "temperature": 0},
     ]}
 
     chain = ReviewChain(llm_config)
